@@ -105,5 +105,5 @@ if __name__ == "__main__":
         data_dir_path=data_dir_path,
         output_dir_path=output_dir_path,
         max_workers=max_workers,
-        verbose=False,
+        verbose=verbose,
     )
