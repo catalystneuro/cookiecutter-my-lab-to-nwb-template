@@ -9,7 +9,9 @@ from neuroconv.utils import load_dict_from_file, dict_deep_update
 from {{cookiecutter.repo_name_slug}}.{{cookiecutter.conversion_name}} import {{cookiecutter.conversion_name_camel_case}}NWBConverter
 
 
-def session_to_nwb(data_dir_path: Union[str, Path], output_dir_path: Union[str, Path], stub_test: bool = False):
+def session_to_nwb(
+    data_dir_path: Union[str, Path], output_dir_path: Union[str, Path], stub_test: bool = False, verbose: bool = False
+):
 
     data_dir_path = Path(data_dir_path)
     output_dir_path = Path(output_dir_path)
@@ -35,7 +37,7 @@ def session_to_nwb(data_dir_path: Union[str, Path], output_dir_path: Union[str, 
     source_data.update(dict(Behavior=dict()))
     conversion_options.update(dict(Behavior=dict()))
 
-    converter = {{cookiecutter.conversion_name_camel_case}}NWBConverter(source_data=source_data)
+    converter = {{cookiecutter.conversion_name_camel_case}}NWBConverter(source_data=source_data, verbose=verbose)
 
     # Add datetime to conversion
     metadata = converter.get_metadata()
